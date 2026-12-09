@@ -1,0 +1,56 @@
+  {
+    "Spain": {
+        "country_name": "Испания",
+        "application_location": "Moscow",
+  
+        "authority": {
+            "url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/inicio.aspx",
+            "method": "html"},
+  
+          "visa_center": {
+              "url": "https://www.blsspainrussia.ru/moscow/",
+              "method": "html"
+          },
+
+        "visa_types": {
+            "C": {
+                "tourism": {
+                    "name": "Туризм",
+                    "bls_url": "https://www.blsspainrussia.ru/moscow/short_term_visa.php",
+                    "consulate_url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx",
+                    "method": "html_pdf",
+                    "active": true
+                }
+            },
+
+            "D": {
+                "study": {
+                    "name": "Учёба",
+                    "bls_url": "https://www.blsspainrussia.ru/moscow/national_study_visa.php",
+                    "consulate_url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/Consular/Visado-de-estudios.aspx",
+                    "method": "html_pdf",
+                    "active": true
+                },
+
+                "family_reunification": {
+                    "name": "Воссоединение семьи",
+                    "bls_url": "https://www.blsspainrussia.ru/moscow/national-family-reunification-visa-under-the-general-regime.php",
+                    "consulate_url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/Consular/Visado-de-reagrupacion-familiar-en-regimen-general.aspx",
+                    "method": "html_pdf",
+                    "active": true
+                },
+
+                "work": {
+                    "name": "Работа",
+                    "bls_url": "https://www.blsspainrussia.ru/moscow/national-work-visa-with-the-right-to-official-employment.php",
+                    "consulate_url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/Consular/Visado-de-trabajo-por-cuenta-ajena.aspx",
+                    "method": "html_pdf",
+                    "active": true
+                }
+            }
+        },
+
+        "last_checked": null,
+        "notes": []
+    }
+}
