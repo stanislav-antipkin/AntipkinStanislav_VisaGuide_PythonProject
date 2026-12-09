@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset = "UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Испания — VisaGuide</title>
+</head>
+<body>
+
+    <header>
+        <h1>VisaGuide</h1>
+        <a href="index.html">На главную</a>
+    </header>
+
+    <main>
+        <h2>Испания</h2>
+        <p>Выбери категорию визы:</p>
+
+        <section>
+            <h3>Виза C — Туризм</h3>
+            <p>Краткосрочная поездка для туристической поездки.</p>
+        </section>
+
+        <section>
+            <h3>Виза D — Учёба</h3>
+            <p>Долгосрочное пребывание с целью обучения.</p>
+        </section>
+
+        <section>
+            <h3>Виза D — Воссоединение семьи</h3>
+            <p>Переезд к члену семьи.</p>
+        </section>
+
+        <section>
+            <h3>Виза D — Работа</h3>
+            <p>Долгосрочное пребывание для работы.</p>
+        </section>
+
+    </main>
+
+</body>
+</html>
