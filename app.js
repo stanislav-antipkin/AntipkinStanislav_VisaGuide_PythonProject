@@ -1,5 +1,3 @@
-const main = document.querySelector("main");
-
 const documentTitles = [
     "Анкета",
     "Фотографии",
@@ -18,88 +16,14 @@ const documentTitles = [
     "Согласие на выезд несовершеннолетних"
 ];
 
-function clearMain() {
-    main.innerHTML = "";
-}
-
-function createButton(text, action) {
-    const button = document.createElement("button");
-    button.textContent = text;
-    button.style.display = "block";
-    button.style.width = "100%";
-    button.style.padding = "14px";
-    button.style.margin = "10px 0";
-    button.style.cursor = "pointer";
-    button.style.textAlign = "left";
-    button.style.fontSize = "16px";
-    button.addEventListener("click", action);
-    main.appendChild(button);
-}
-
-function showCountries() {
-    clearMain();
-
-    const heading = document.createElement("h2");
-    heading.textContent = "🇪🇸 Испания";
-    main.appendChild(heading);
-
-    const description = document.createElement("p");
-    description.textContent = "Выбери срок визы:";
-    main.appendChild(description);
-
-    createButton("Краткосрочная виза C", showShortVisas);
-    createButton("Долгосрочная виза D", showLongVisas);
-}
-
-function showShortVisas() {
-    clearMain();
-
-    const heading = document.createElement("h2");
-    heading.textContent = "Краткосрочная виза C";
-    main.appendChild(heading);
-
-    createButton("Туристическая поездка", loadTourismDocuments);
-    createButton("Посещение родственников и друзей", showUnavailable);
-    createButton("Деловая поездка с приглашением от организации", showUnavailable);
-
-    createButton("← Назад", showCountries);
-}
-
-function showLongVisas() {
-    clearMain();
-
-    const heading = document.createElement("h2");
-    heading.textContent = "Долгосрочная виза D";
-    main.appendChild(heading);
-
-    createButton("Учёба", showUnavailable);
-    createButton("Работа", showUnavailable);
-    createButton("Воссоединение семьи", showUnavailable);
-
-    createButton("← Назад", showCountries);
-}
-
-function showUnavailable() {
-    clearMain();
-
-    const message = document.createElement("p");
-    message.textContent =
-        "Информация для этой категории пока готовится.";
-    main.appendChild(message);
-
-    createButton("← Назад к категориям", showCountries);
-}
-
 async function loadTourismDocuments() {
-    clearMain();
+    const container = document.getElementById("tourism-documents");
 
-    const heading = document.createElement("h2");
-    heading.textContent = "🇪🇸 Испания — туристическая поездка";
-    main.appendChild(heading);
+    if (!container) {
+        return;
+    }
 
-    const loading = document.createElement("p");
-    loading.textContent = "Загружаем требования...";
-    main.appendChild(loading);
+    container.textContent = "Загружаем требования...";
 
     try {
         const response = await fetch("tourism_documents.json");
@@ -110,15 +34,9 @@ async function loadTourismDocuments() {
 
         const data = await response.json();
 
-        clearMain();
-        main.appendChild(heading);
-
-        const intro = document.createElement("p");
-        intro.textContent = "Список документов для туристической визы C";
-        main.appendChild(intro);
+        container.innerHTML = "";
 
         const allText = data.pages.join("\n\n");
-
         const matches = [...allText.matchAll(/(?:^|\s)(\d{1,2})\.\s*/g)];
 
         matches.forEach((match, index) => {
@@ -142,27 +60,25 @@ async function loadTourismDocuments() {
 
             const title = document.createElement("h3");
             title.textContent = documentTitles[number - 1];
-            title.style.marginTop = "0";
 
             const description = document.createElement("p");
             description.textContent = itemText;
             description.style.whiteSpace = "pre-wrap";
             description.style.lineHeight = "1.7";
-            description.style.marginBottom = "0";
 
             card.appendChild(title);
             card.appendChild(description);
-            main.appendChild(card);
+            container.appendChild(card);
         });
 
         const source = document.createElement("p");
         source.textContent = "Источник: официальный документ BLS Spain.";
-        main.appendChild(source);
+        container.appendChild(source);
 
         if (data.checked_at) {
             const checked = document.createElement("p");
             checked.textContent = "Дата проверки: " + data.checked_at;
-            main.appendChild(checked);
+            container.appendChild(checked);
         }
 
         if (data.source) {
@@ -171,20 +87,20 @@ async function loadTourismDocuments() {
             link.textContent = "Открыть оригинал документа";
             link.target = "_blank";
             link.rel = "noopener noreferrer";
-            main.appendChild(link);
+            container.appendChild(link);
         }
 
-        createButton("← Назад к категориям виз", showShortVisas);
-
     } catch (error) {
-        clearMain();
-
-        const message = document.createElement("p");
-        message.textContent = "Не удалось загрузить документы.";
-        main.appendChild(message);
+        container.textContent =
+            "Не удалось загрузить документы. Попробуйте позже.";
 
         console.error(error);
     }
 }
 
-showCountries();
+// Загружаем туристические документы только на странице Испании.
+document.addEventListener("DOMContentLoaded", () => {
+    if (window.location.pathname.endsWith("/spain.html")) {
+        loadTourismDocuments();
+    }
+});
