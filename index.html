@@ -1,35 +1,60 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VisaGuide by Stanislav Antipkin, Daria Galkina, HSE University</title>
+    <title>VisaGuide</title>
 </head>
 <body>
 
     <header>
         <h1>VisaGuide</h1>
-        <p>
-            Твой навигатор в визовом мире: что нужно для подачи на получение визы?
-            (c) Разработано как часть проекта в рамках дисциплины
-            «Введение в программирование на Python».
-            HSE University, 2026
-        </p>
+        <p>Твой навигатор по визовым требованиям</p>
+        <p>HSE University, 2026</p>
     </header>
 
     <main>
         <h2>Добро пожаловать!</h2>
-        <p>Выбери страну, чтобы узнать требования для получения визы.</p>
+        <p>Выбери страну, тип визы и цель поездки, чтобы узнать необходимые документы.</p>
 
         <section>
-            <h3>Доступные страны</h3>
-            <ul>
-                <li><a href="spain.html">🇪🇸 Испания</a></li>
-                <li><a href="italy.html">🇮🇹 Италия</a></li>
-                <li><a href="france.html">🇫🇷 Франция</a></li>
-            </ul>
+            <h3>1. Выбор страны</h3>
+
+            <label for="country-select">Страна:</label>
+            <select id="country-select">
+                <option value="">Выберите страну</option>
+            </select>
         </section>
+
+        <section id="visa-section" hidden>
+            <h3>2. Тип визы</h3>
+
+            <label for="visa-type">Тип визы:</label>
+            <select id="visa-type">
+                <option value="">Выберите тип визы</option>
+            </select>
+        </section>
+
+        <section id="purpose-section" hidden>
+            <h3>3. Цель поездки</h3>
+
+            <label for="trip-purpose">Цель поездки:</label>
+            <select id="trip-purpose">
+                <option value="">Выберите цель поездки</option>
+            </select>
+        </section>
+
+        <section id="visa-content" aria-live="polite">
+        </section>
+
     </main>
+
+    <footer>
+        <p>VisaGuide, 2026</p>
+    </footer>
+
+    <script src="app.js"></script>
 
 </body>
 </html>
