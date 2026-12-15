@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -15,39 +14,24 @@
     </header>
 
     <main>
-        <h2>Добро пожаловать!</h2>
-        <p>Выбери страну, тип визы и цель поездки, чтобы узнать необходимые документы.</p>
+        <h2>Подбор визовых документов</h2>
 
-        <section>
-            <h3>1. Выбор страны</h3>
-
-            <label for="country-select">Страна:</label>
-            <select id="country-select">
-                <option value="">Выберите страну</option>
-            </select>
+        <section id="country-section">
+            <h3>1. Выберите страну</h3>
+            <div id="country-buttons" class="button-container"></div>
         </section>
 
         <section id="visa-section" hidden>
-            <h3>2. Тип визы</h3>
-
-            <label for="visa-type">Тип визы:</label>
-            <select id="visa-type">
-                <option value="">Выберите тип визы</option>
-            </select>
+            <h3>2. Выберите тип визы</h3>
+            <div id="visa-buttons" class="button-container"></div>
         </section>
 
         <section id="purpose-section" hidden>
-            <h3>3. Цель поездки</h3>
-
-            <label for="trip-purpose">Цель поездки:</label>
-            <select id="trip-purpose">
-                <option value="">Выберите цель поездки</option>
-            </select>
+            <h3>3. Выберите цель поездки</h3>
+            <div id="purpose-buttons" class="button-container"></div>
         </section>
 
-        <section id="visa-content" aria-live="polite">
-        </section>
-
+        <section id="visa-content" aria-live="polite"></section>
     </main>
 
     <footer>
