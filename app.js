@@ -9,8 +9,8 @@ let selectedVisaType = null;
 let selectedPurpose = null;
 
 const visaTypeNames = {
-    C: "C — краткосрочная",
-    D: "D — национальная"
+    C: "C — краткосрочная виза",
+    D: "D — национальная виза"
 };
 
 const purposeNames = {
@@ -22,8 +22,6 @@ const purposeNames = {
     family_reunification: "Воссоединение семьи"
 };
 
-
-// Загрузка конфигурации и кэша
 async function loadApplication() {
     try {
         const response = await fetch(CONFIG_URL);
@@ -34,7 +32,6 @@ async function loadApplication() {
 
         visaConfig = await response.json();
 
-        // Кэш может быть добавлен отдельным этапом.
         try {
             const cacheResponse = await fetch(CACHE_URL);
 
@@ -42,39 +39,46 @@ async function loadApplication() {
                 requirementsCache = await cacheResponse.json();
             }
         } catch (error) {
-            console.warn("Кэш требований пока недоступен:", error);
+            console.warn("Кэш требований пока недоступен.");
         }
 
         renderCountries();
 
     } catch (error) {
         console.error(error);
-        showMessage("Не удалось загрузить конфигурацию стран.");
+        showMessage("Ошибка загрузки конфигурации стран.");
     }
 }
 
 
-// Получение списка стран
 function getCountries() {
     return visaConfig?.countries || {};
 }
 
-
-// Создание кнопки
-function createButton(text, onClick) {
+function createButton(text, value, onClick) {
     const button = document.createElement("button");
 
     button.type = "button";
     button.textContent = text;
+    button.dataset.value = value;
+    button.style.padding = "16px 26px";
+    button.style.fontSize = "18px";
+    button.style.minHeight = "58px";
+    button.style.minWidth = "150px";
+    button.style.margin = "7px";
+    button.style.borderRadius = "10px";
+    button.style.border = "2px solid #777";
+    button.style.cursor = "pointer";
+    button.style.backgroundColor = "#f3f5f8";
+
     button.addEventListener("click", onClick);
 
     return button;
 }
 
-
-// Отображение стран
 function renderCountries() {
     const container = document.getElementById("country-buttons");
+
     container.innerHTML = "";
 
     Object.entries(getCountries()).forEach(([code, country]) => {
@@ -83,6 +87,7 @@ function renderCountries() {
 
         const button = createButton(
             flag + name,
+            code,
             () => selectCountry(code)
         );
 
@@ -91,7 +96,6 @@ function renderCountries() {
 }
 
 
-// Выбор страны
 function selectCountry(code) {
     selectedCountry = code;
     selectedVisaType = null;
@@ -99,8 +103,8 @@ function selectCountry(code) {
 
     clearContent();
 
-    hideSection("purpose-section");
     hideSection("visa-section");
+    hideSection("purpose-section");
 
     const country = getCountries()[code];
 
@@ -110,30 +114,29 @@ function selectCountry(code) {
     }
 
     renderVisaTypes(country.visa_types);
+
     showSection("visa-section");
 
     markSelected("country-buttons", code);
 }
 
-
-// Отображение типов виз
 function renderVisaTypes(visaTypes) {
     const container = document.getElementById("visa-buttons");
+
     container.innerHTML = "";
 
     Object.keys(visaTypes).forEach(code => {
         const button = createButton(
             visaTypeNames[code] || `Виза ${code}`,
+            code,
             () => selectVisaType(code)
         );
 
-        button.dataset.value = code;
         container.appendChild(button);
     });
 }
 
 
-// Выбор типа визы
 function selectVisaType(code) {
     selectedVisaType = code;
     selectedPurpose = null;
@@ -145,15 +148,15 @@ function selectVisaType(code) {
     const purposes = country.visa_types[code];
 
     renderPurposes(purposes);
+
     showSection("purpose-section");
 
     markSelected("visa-buttons", code);
 }
 
-
-// Отображение целей поездки
 function renderPurposes(purposes) {
     const container = document.getElementById("purpose-buttons");
+
     container.innerHTML = "";
 
     Object.entries(purposes).forEach(([code, purpose]) => {
@@ -164,75 +167,83 @@ function renderPurposes(purposes) {
 
         const button = createButton(
             name,
+            code,
             () => selectPurpose(code)
         );
 
-        button.dataset.value = code;
         container.appendChild(button);
     });
+
+    if (Object.keys(purposes).length === 0) {
+        showMessage("Для этого типа визы цели поездки не добавлены.");
+    }
 }
 
 
-// Выбор цели поездки
 async function selectPurpose(code) {
     selectedPurpose = code;
 
     markSelected("purpose-buttons", code);
 
     const country = getCountries()[selectedCountry];
+
     const purpose =
         country.visa_types[selectedVisaType][selectedPurpose];
 
     await renderDocuments(country, purpose);
 }
 
-
-// Основная функция отображения документов
 async function renderDocuments(country, purpose) {
     const container = document.getElementById("visa-content");
+
     container.innerHTML = "";
 
     const heading = document.createElement("h2");
+
     heading.textContent =
         `Документы: ${country.country_name || selectedCountry}`;
 
     container.appendChild(heading);
 
+    const purposeHeading = document.createElement("h3");
+
+    purposeHeading.textContent =
+        purpose.name ||
+        purposeNames[selectedPurpose] ||
+        selectedPurpose;
+
+    container.appendChild(purposeHeading);
+
+    // Сначала проверяем общий кэш.
     const cachedData = getCachedRequirements();
 
-    // Если есть извлечённые требования, показываем их.
     if (cachedData) {
         renderCachedDocuments(cachedData, container);
         return;
     }
 
-    // Сохраняем старую загрузку испанского туристического PDF.
-    if (
-        selectedCountry === "Spain" &&
-        selectedVisaType === "C" &&
-        selectedPurpose === "tourism"
-    ) {
-        await loadSpainTourismDocuments(container);
-        return;
-    }
+    // Если кэша пока нет, показываем все источники
+    // выбранной цели из visa_sources.json.
+    renderSourceLinks(purpose, container);
 
-    // Если кэш ещё не создан, показываем источники.
-    renderSourceFallback(purpose, container);
+    const notice = document.createElement("p");
+
+    notice.textContent =
+        "Подробные тексты документов пока не загружены в кэш. " +
+        "Ниже доступны исходные страницы источников.";
+
+    container.appendChild(notice);
 }
 
-
-// Получение кэшированных требований
 function getCachedRequirements() {
-    if (!requirementsCache) return null;
-
     return requirementsCache
-        ?.countries?.[selectedCountry]
+        ?.countries
+        ?.[selectedCountry]
         ?.[selectedVisaType]
         ?.[selectedPurpose] || null;
 }
 
 
-// Отображение общего списка и подробных требований
 function renderCachedDocuments(data, container) {
     if (data.intro) {
         const intro = document.createElement("p");
@@ -241,14 +252,22 @@ function renderCachedDocuments(data, container) {
     }
 
     if (!Array.isArray(data.documents)) {
-        showMessage("В кэше пока нет списка документов.");
+        const message = document.createElement("p");
+        message.textContent = "Список документов пока отсутствует.";
+        container.appendChild(message);
         return;
     }
 
     data.documents.forEach((documentData, index) => {
         const card = document.createElement("section");
 
+        card.style.margin = "20px 0";
+        card.style.padding = "16px";
+        card.style.border = "1px solid #ccc";
+        card.style.borderRadius = "10px";
+
         const heading = document.createElement("h3");
+
         heading.textContent =
             documentData.title || `Документ ${index + 1}`;
 
@@ -256,22 +275,32 @@ function renderCachedDocuments(data, container) {
 
         if (documentData.description) {
             const description = document.createElement("p");
+
             description.textContent = documentData.description;
+            description.style.whiteSpace = "pre-wrap";
+            description.style.lineHeight = "1.6";
+
             card.appendChild(description);
         }
 
         if (documentData.url) {
-            addLink(card, "Подробнее на сайте источника", documentData.url);
+            addLink(
+                card,
+                "Подробнее — первоисточник",
+                documentData.url
+            );
         }
 
-        // Подробности с индивидуальной страницы документа.
         if (Array.isArray(documentData.details)) {
             documentData.details.forEach(detail => {
                 if (detail.type === "table") {
                     renderTable(detail.rows, card);
                 } else if (detail.text) {
                     const paragraph = document.createElement("p");
+
                     paragraph.textContent = detail.text;
+                    paragraph.style.lineHeight = "1.6";
+
                     card.appendChild(paragraph);
                 }
             });
@@ -281,25 +310,100 @@ function renderCachedDocuments(data, container) {
     });
 
     if (data.source) {
-        addLink(container, "Открыть основной источник", data.source);
+        addLink(container, "Основной источник", data.source);
     }
 }
 
+function renderSourceLinks(purpose, container) {
+    const sources = purpose.sources || [];
 
-// Отображение таблиц
+    if (sources.length > 0) {
+        const heading = document.createElement("h3");
+        heading.textContent = "Источники документов";
+
+        container.appendChild(heading);
+
+        const list = document.createElement("ol");
+
+        sources.forEach(source => {
+            if (!source.url) return;
+
+            const item = document.createElement("li");
+
+            const link = document.createElement("a");
+
+            link.href = source.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            link.textContent =
+                source.title || source.role || "Источник";
+
+            item.appendChild(link);
+            list.appendChild(item);
+        });
+
+        container.appendChild(list);
+    }
+
+    if (purpose.bls_url || purpose.consulate_url) {
+        const heading = document.createElement("h3");
+
+        heading.textContent = "Официальные источники";
+
+        container.appendChild(heading);
+
+        if (purpose.bls_url) {
+            addLink(
+                container,
+                "Визовый центр BLS",
+                purpose.bls_url
+            );
+        }
+
+        if (purpose.consulate_url) {
+            addLink(
+                container,
+                "Консульство Испании",
+                purpose.consulate_url
+            );
+        }
+    }
+
+    if (
+        sources.length === 0 &&
+        !purpose.bls_url &&
+        !purpose.consulate_url
+    ) {
+        const message = document.createElement("p");
+
+        message.textContent = "Источники пока не добавлены.";
+
+        container.appendChild(message);
+    }
+}
+
 function renderTable(rows, container) {
     if (!Array.isArray(rows) || rows.length === 0) return;
 
     const table = document.createElement("table");
+
     table.border = "1";
     table.cellPadding = "8";
+    table.style.borderCollapse = "collapse";
+    table.style.margin = "15px 0";
+    table.style.width = "100%";
 
     rows.forEach((row, index) => {
         const tr = document.createElement("tr");
 
         row.forEach(value => {
-            const cell = document.createElement(index === 0 ? "th" : "td");
+            const cell = document.createElement(
+                index === 0 ? "th" : "td"
+            );
+
             cell.textContent = value;
+
             tr.appendChild(cell);
         });
 
@@ -309,140 +413,6 @@ function renderTable(rows, container) {
     container.appendChild(table);
 }
 
-
-// Резервное отображение ссылок из visa_sources.json
-function renderSourceFallback(purpose, container) {
-    const sources = purpose.sources;
-
-    if (Array.isArray(sources) && sources.length > 0) {
-        const list = document.createElement("ol");
-
-        sources.forEach(source => {
-            if (!source.url) return;
-
-            const item = document.createElement("li");
-            const link = document.createElement("a");
-
-            link.href = source.url;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.textContent = source.title || source.role || "Источник";
-
-            item.appendChild(link);
-            list.appendChild(item);
-        });
-
-        container.appendChild(list);
-    }
-
-    if (purpose.main_checklist) {
-        const source = typeof purpose.main_checklist === "string"
-            ? purpose.main_checklist
-            : purpose.main_checklist.url;
-
-        if (source) {
-            addLink(container, "Основной список документов", source);
-        }
-    }
-
-    if (purpose.bls_url) {
-        addLink(container, "Визовый центр", purpose.bls_url);
-    }
-
-    if (purpose.consulate_url) {
-        addLink(container, "Консульство", purpose.consulate_url);
-    }
-
-    if (
-        !sources?.length &&
-        !purpose.main_checklist &&
-        !purpose.bls_url &&
-        !purpose.consulate_url
-    ) {
-        showMessage("Источники документов пока не добавлены.");
-    }
-}
-
-
-// Загрузка испанского туристического PDF-кэша
-async function loadSpainTourismDocuments(container) {
-    try {
-        const response = await fetch("tourism_documents.json");
-
-        if (!response.ok) {
-            throw new Error("Не удалось загрузить tourism_documents.json");
-        }
-
-        const data = await response.json();
-
-        const documentTitles = [
-            "Анкета",
-            "Фотографии",
-            "Заграничный паспорт",
-            "Копии заграничного паспорта",
-            "Другие заграничные паспорта",
-            "Внутренний паспорт",
-            "Свидетельство о рождении",
-            "Подтверждение проживания",
-            "Медицинская страховка",
-            "Билеты и маршрут поездки",
-            "Экономические гарантии",
-            "Сведения о трудовой деятельности",
-            "Финансовые гарантии",
-            "Документы иностранных граждан",
-            "Согласие на выезд несовершеннолетних"
-        ];
-
-        const allText = Array.isArray(data.pages)
-            ? data.pages.join("\n\n")
-            : "";
-
-        const matches = [
-            ...allText.matchAll(/(?:^|\s)(\d{1,2})\.\s*/g)
-        ];
-
-        matches.forEach((match, index) => {
-            const start = match.index + match[0].length;
-            const end = matches[index + 1]
-                ? matches[index + 1].index
-                : allText.length;
-
-            const itemText = allText.slice(start, end).trim();
-            const number = Number(match[1]);
-
-            if (number < 1 || number > documentTitles.length) return;
-
-            const card = document.createElement("section");
-
-            const title = document.createElement("h3");
-            title.textContent = documentTitles[number - 1];
-
-            const description = document.createElement("p");
-            description.textContent = itemText;
-
-            card.appendChild(title);
-            card.appendChild(description);
-            container.appendChild(card);
-        });
-
-        if (data.source) {
-            addLink(container, "Источник документов BLS", data.source);
-        }
-
-        if (data.checked_at) {
-            const date = document.createElement("p");
-            date.textContent = `Дата проверки: ${data.checked_at}`;
-            container.appendChild(date);
-        }
-
-    } catch (error) {
-        console.error(error);
-        showMessage("Не удалось загрузить испанский список документов.");
-    }
-}
-
-
-// Создание ссылки
 function addLink(container, title, url) {
     const paragraph = document.createElement("p");
     const link = document.createElement("a");
@@ -456,26 +426,30 @@ function addLink(container, title, url) {
     container.appendChild(paragraph);
 }
 
-
-// Выделение выбранной кнопки
 function markSelected(containerId, value) {
     const buttons = document.querySelectorAll(
         `#${containerId} button`
     );
 
     buttons.forEach(button => {
+        const selected = button.dataset.value === value;
+
+        button.style.backgroundColor =
+            selected ? "#dce9ff" : "#f3f5f8";
+
+        button.style.borderColor =
+            selected ? "#245bb5" : "#777";
+
         button.style.fontWeight =
-            button.dataset.value === value ? "bold" : "normal";
+            selected ? "bold" : "normal";
 
         button.setAttribute(
             "aria-pressed",
-            button.dataset.value === value ? "true" : "false"
+            selected ? "true" : "false"
         );
     });
 }
 
-
-// Управление секциями
 function showSection(id) {
     document.getElementById(id).hidden = false;
 }
@@ -493,6 +467,4 @@ function showMessage(message) {
     container.textContent = message;
 }
 
-
-// Запуск
 document.addEventListener("DOMContentLoaded", loadApplication);
