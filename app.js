@@ -22,34 +22,50 @@ const purposeNames = {
     family_reunification: "Воссоединение семьи"
 };
 
+
 async function loadApplication() {
+    const container = document.getElementById("visa-content");
+
     try {
-        const response = await fetch(CONFIG_URL);
+        const configResponse = await fetch(
+            "visa_sources.json?v=" + Date.now()
+        );
 
-        if (!response.ok) {
-            throw new Error("Не удалось загрузить visa_sources.json");
+        if (!configResponse.ok) {
+            throw new Error(
+                "visa_sources.json: HTTP " + configResponse.status
+            );
         }
 
-        visaConfig = await response.json();
+        visaConfig = await configResponse.json();
 
-        try {
-            const cacheResponse = await fetch(CACHE_URL);
+        const cacheResponse = await fetch(
+            "requirements_cache.json?v=" + Date.now()
+        );
 
-            if (cacheResponse.ok) {
-                requirementsCache = await cacheResponse.json();
-            }
-        } catch (error) {
-            console.warn("Кэш требований пока недоступен.");
+        if (!cacheResponse.ok) {
+            throw new Error(
+                "requirements_cache.json: HTTP " +
+                cacheResponse.status
+            );
         }
+
+        requirementsCache = await cacheResponse.json();
+
+        console.log("Конфигурация загружена:", visaConfig);
+        console.log("Кэш загружен:", requirementsCache);
 
         renderCountries();
 
     } catch (error) {
-        console.error(error);
-        showMessage("Ошибка загрузки конфигурации стран.");
+        console.error("Ошибка загрузки:", error);
+
+        if (container) {
+            container.textContent =
+                "Ошибка загрузки данных: " + error.message;
+        }
     }
 }
-
 
 function getCountries() {
     return visaConfig?.countries || {};
