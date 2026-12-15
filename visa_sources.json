@@ -15,14 +15,27 @@
             },
             "visa_types": {
                 "C": {
-                    "tourism": {
+                      "tourism": {
                         "name": "Туризм",
                         "bls_url": "https://www.blsspainrussia.ru/moscow/short_term_visa.php",
                         "consulate_url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx",
-                        "method": "html_pdf",
+                        "method": "html",
                         "active": true
-                    }
-                },
+                      },
+                      "business": {
+                        "name": "Деловая поездка",
+                        "bls_url": "https://www.blsspainrussia.ru/moscow/assets/pdf/Business_Russian.pdf",
+                        "method": "pdf",
+                        "active": true
+                      },
+                      "visiting_family": {
+                        "name": "Посещение родственников и друзей (приглашение)",
+                        "bls_url": "https://www.blsspainrussia.ru/moscow/assets/pdf/Invitation_Russian.pdf",
+                        "method": "pdf",
+                        "active": true
+                      }
+                    },
+
                 "D": {
                     "study": {
                         "name": "Учёба",
