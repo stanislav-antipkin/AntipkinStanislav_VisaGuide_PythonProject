@@ -15,27 +15,26 @@
             },
             "visa_types": {
                 "C": {
-                      "tourism": {
+                    "tourism": {
                         "name": "Туризм",
                         "bls_url": "https://www.blsspainrussia.ru/moscow/short_term_visa.php",
                         "consulate_url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx",
-                        "method": "html",
+                        "method": "html_pdf",
                         "active": true
-                      },
-                      "business": {
+                    },
+                    "business": {
                         "name": "Деловая поездка",
                         "bls_url": "https://www.blsspainrussia.ru/moscow/assets/pdf/Business_Russian.pdf",
                         "method": "pdf",
                         "active": true
-                      },
-                      "visiting_family": {
+                    },
+                    "visiting_family": {
                         "name": "Посещение родственников и друзей (приглашение)",
                         "bls_url": "https://www.blsspainrussia.ru/moscow/assets/pdf/Invitation_Russian.pdf",
                         "method": "pdf",
                         "active": true
-                      }
-                    },
-
+                    }
+                },
                 "D": {
                     "study": {
                         "name": "Учёба",
@@ -86,6 +85,30 @@
                                 "method": "html"
                             },
                             {
+                                "role": "consent",
+                                "title": "Согласие на обработку персональных данных",
+                                "url": "https://italyvms.com/soglasie-na-obrabotku-personalnyx-dannyx/",
+                                "method": "html"
+                            },
+                            {
+                                "role": "forms",
+                                "title": "Анкета и формуляры",
+                                "url": "https://italyvms.com/formulyary/",
+                                "method": "html"
+                            },
+                            {
+                                "role": "photo",
+                                "title": "Требования к фотографии",
+                                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
+                                "method": "html"
+                            },
+                            {
+                                "role": "passport",
+                                "title": "Заграничный паспорт",
+                                "url": "https://italyvms.com/zagranpasport/",
+                                "method": "html"
+                            },
+                            {
                                 "role": "employment",
                                 "title": "Подтверждение занятости",
                                 "url": "https://italyvms.com/podtverzhdenie-zanyatosti/",
@@ -100,7 +123,13 @@
                             {
                                 "role": "accommodation",
                                 "title": "Подтверждение проживания",
-                                "url": "https://italyvms.com/invitation-letter-or-hotel-reservation/",
+                                "url": "https://italyvms.com/dokumenty-na-turisticheskuyu-vizu-2/priglashenie-ili-bron-otelya/",
+                                "method": "html"
+                            },
+                            {
+                                "role": "ticket",
+                                "title": "Билеты туда и обратно",
+                                "url": "https://italyvms.com/dokumenty-na-turisticheskuyu-vizu-2/bilet-ili-bron-bileta-tuda-i-obratno/",
                                 "method": "html"
                             },
                             {
@@ -110,9 +139,9 @@
                                 "method": "html"
                             },
                             {
-                                "role": "photo",
-                                "title": "Требования к фотографии",
-                                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
+                                "role": "consular_fee",
+                                "title": "Консульский сбор",
+                                "url": "https://italyvms.com/konsulskij-sbor/",
                                 "method": "html"
                             }
                         ]
@@ -129,7 +158,7 @@
                             {
                                 "role": "accommodation",
                                 "title": "Приглашение от родственников",
-                                "url": "https://italyvms.com/invitation-letter-or-hotel-reservation/",
+                                "url": "https://italyvms.com/dokumenty-na-turisticheskuyu-vizu-2/priglashenie-ili-bron-otelya/",
                                 "method": "html",
                                 "section": "1"
                             },
@@ -137,6 +166,24 @@
                                 "role": "photo",
                                 "title": "Требования к фотографии",
                                 "url": "https://italyvms.com/trebovaniya-k-fotografii/",
+                                "method": "html"
+                            },
+                            {
+                                "role": "passport",
+                                "title": "Заграничный паспорт",
+                                "url": "https://italyvms.com/zagranpasport/",
+                                "method": "html"
+                            },
+                            {
+                                "role": "insurance",
+                                "title": "Медицинская страховка",
+                                "url": "https://italyvms.com/medicinskaya-straxovka/",
+                                "method": "html"
+                            },
+                            {
+                                "role": "financial_guarantees",
+                                "title": "Финансовая гарантия",
+                                "url": "https://italyvms.com/finansovaya-garantiya-2/",
                                 "method": "html"
                             }
                         ]
@@ -179,6 +226,12 @@
                                 "title": "Требования к фотографии",
                                 "url": "https://italyvms.com/trebovaniya-k-fotografii/",
                                 "method": "html"
+                            },
+                            {
+                                "role": "passport",
+                                "title": "Заграничный паспорт",
+                                "url": "https://italyvms.com/zagranpasport/",
+                                "method": "html"
                             }
                         ]
                     }
@@ -190,13 +243,31 @@
                             {
                                 "role": "main_checklist",
                                 "title": "Основной список документов",
-                                "url": "https://italyvms.com/documentformsk/viza-dlya-obuchения-po-programmam-dottorato-i-master-universitario/",
+                                "url": "https://italyvms.com/documentformsk/viza-dlya-obucheniya-po-programmam-dottorato-i-master-universitario/",
                                 "method": "html"
                             },
                             {
                                 "role": "financial_guarantees",
                                 "title": "Финансовое обеспечение",
                                 "url": "https://italyvms.com/finansovaya-garantiya-2/",
+                                "method": "html"
+                            },
+                            {
+                                "role": "insurance",
+                                "title": "Медицинская страховка",
+                                "url": "https://italyvms.com/medicinskaya-straxovka/",
+                                "method": "html"
+                            },
+                            {
+                                "role": "passport",
+                                "title": "Заграничный паспорт",
+                                "url": "https://italyvms.com/zagranpasport/",
+                                "method": "html"
+                            },
+                            {
+                                "role": "photo",
+                                "title": "Требования к фотографии",
+                                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
                                 "method": "html"
                             }
                         ]
@@ -209,6 +280,24 @@
                                 "title": "Основной список документов",
                                 "url": "https://italyvms.com/documentformsk/rabota-po-najmu/",
                                 "method": "html"
+                            },
+                            {
+                                "role": "employment",
+                                "title": "Подтверждение занятости",
+                                "url": "https://italyvms.com/podtverzhdenie-zanyatosti/",
+                                "method": "html"
+                            },
+                            {
+                                "role": "passport",
+                                "title": "Заграничный паспорт",
+                                "url": "https://italyvms.com/zagranpasport/",
+                                "method": "html"
+                            },
+                            {
+                                "role": "photo",
+                                "title": "Требования к фотографии",
+                                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
+                                "method": "html"
                             }
                         ]
                     },
@@ -219,6 +308,24 @@
                                 "role": "main_checklist",
                                 "title": "Основной список документов",
                                 "url": "https://italyvms.com/documentformsk/vossoedinenie-semi/",
+                                "method": "html"
+                            },
+                            {
+                                "role": "passport",
+                                "title": "Заграничный паспорт",
+                                "url": "https://italyvms.com/zagranpasport/",
+                                "method": "html"
+                            },
+                            {
+                                "role": "photo",
+                                "title": "Требования к фотографии",
+                                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
+                                "method": "html"
+                            },
+                            {
+                                "role": "financial_guarantees",
+                                "title": "Финансовое обеспечение",
+                                "url": "https://italyvms.com/finansovaya-garantiya-2/",
                                 "method": "html"
                             }
                         ]
