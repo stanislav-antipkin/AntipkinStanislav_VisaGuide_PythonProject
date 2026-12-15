@@ -1,4 +1,3 @@
-
 const CONFIG_URL = "visa_sources.json";
 const CACHE_URL = "requirements_cache.json";
 
