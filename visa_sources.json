@@ -340,95 +340,96 @@
       "application_location": "Россия",
       "authority": {
         "url": "https://www.visametric.com/Russia/Germany/ru/p/neobkhodimye-dokumenty",
-        "method": "html_pdf"
+        "method": "html"
       },
       "visa_center": {
         "url": "https://www.visametric.com/Russia/Germany/ru/p/neobkhodimye-dokumenty",
-        "method": "html_pdf"
+        "method": "html"
       },
       "visa_types": {
         "C": {
           "tourism": {
             "name": "Туризм",
-            "method": "html_pdf",
+            "method": "pdf",
             "sources": [
               {
-                "url": "https://www.visametric.com/Russia/Germany/ru/p/neobkhodimye-dokumenty",
+                "role": "main_checklist",
                 "title": "Туризм — список документов VisaMetric",
-                "method": "html_pdf"
+                "url": "https://www.visametric.com/storage/images/pages/files2/646e255b5ef10-4-TOURIST--RUS.pdf",
+                "method": "pdf"
               }
-            ],
-            "active": true
+            ]
           },
           "business": {
             "name": "Деловая поездка",
-            "method": "html_pdf",
+            "method": "pdf",
             "sources": [
               {
-                "url": "https://www.visametric.com/Russia/Germany/ru/p/neobkhodimye-dokumenty",
+                "role": "main_checklist",
                 "title": "Деловая поездка — список документов VisaMetric",
-                "method": "html_pdf"
+                "url": "https://www.visametric.com/storage/images/pages/files2/646e2573e0ab1-7-BUS-business-RUS.pdf",
+                "method": "pdf"
               }
-            ],
-            "active": true
+            ]
           },
           "visiting_family": {
             "name": "Посещение семьи и друзей",
-            "method": "html_pdf",
+            "method": "pdf",
             "sources": [
               {
-                "url": "https://www.visametric.com/Russia/Germany/ru/p/neobkhodimye-dokumenty",
-                "title": "Частные визиты — список документов VisaMetric",
-                "method": "html_pdf"
+                "role": "family_visit",
+                "title": "Посещение близких родственников — список документов VisaMetric",
+                "url": "https://www.visametric.com/storage/images/pages/files2/667073311f666-2-VISIT-visiting-close-relatives-RUS.pdf",
+                "method": "pdf"
+              },
+              {
+                "role": "friends_visit",
+                "title": "Посещение друзей — список документов VisaMetric",
+                "url": "https://www.visametric.com/storage/images/pages/files2/6670725367a12-1-VISIT-vising-friends-RUS.pdf",
+                "method": "pdf"
               }
-            ],
-            "active": true
+            ]
           }
         },
         "D": {
           "study": {
             "name": "Учёба",
-            "method": "html_pdf",
+            "method": "pdf",
             "sources": [
               {
-                "url": "https://www.visametric.com/Russia/Germany/ru/p/neobkhodimye-dokumenty",
-                "title": "Образование — список документов VisaMetric",
-                "method": "html_pdf"
+                "role": "main_checklist",
+                "title": "Учёба — список документов VisaMetric",
+                "url": "https://www.visametric.com/storage/images/pages/files2/692986e63ddc2-Ausbildung-RUS.pdf",
+                "method": "pdf"
               }
-            ],
-            "active": true
+            ]
           },
           "work": {
             "name": "Работа",
-            "method": "html_pdf",
+            "method": "pdf",
             "sources": [
               {
-                "url": "https://www.visametric.com/Russia/Germany/ru/p/neobkhodimye-dokumenty",
-                "title": "Трудовая деятельность — список документов VisaMetric",
-                "method": "html_pdf"
+                "role": "main_checklist",
+                "title": "Работа — список документов VisaMetric",
+                "url": "https://www.visametric.com/storage/images/pages/files2/6980a2b648531-Erwerbst%C3%A4tigkeit-%28rus%29.pdf",
+                "method": "pdf"
               }
-            ],
-            "active": true
+            ]
           },
           "family_reunification": {
             "name": "Воссоединение семьи",
-            "method": "html_pdf",
+            "method": "pdf",
             "sources": [
               {
-                "url": "https://www.visametric.com/Russia/Germany/ru/p/neobkhodimye-dokumenty",
+                "role": "main_checklist",
                 "title": "Воссоединение семьи — список документов VisaMetric",
-                "method": "html_pdf"
+                "url": "https://www.visametric.com/storage/images/pages/files2/653f84b587903-Nachzug-zu-EU-Burgern-RUS.pdf",
+                "method": "pdf"
               }
-            ],
-            "active": true
+            ]
           }
         }
-      },
-      "last_checked": false,
-      "notes": [
-        "Ссылки на PDF ведут на официальный сайт VisaMetric.",
-        "Необходимо проверять актуальность требований перед подачей."
-      ]
+      }
     },
     "France": {
       "country_name": "Франция",
