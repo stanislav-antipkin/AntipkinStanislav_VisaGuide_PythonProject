@@ -319,11 +319,31 @@ function renderCachedDocuments(data, container) {
                 }
 
                 else if (item.type === "text") {
-                    const paragraph =
-                        document.createElement("p");
-
-                    paragraph.textContent = item.text || "";
-                    card.appendChild(paragraph);
+                    const text = item.text || "";
+                
+                    const lines = text.split(/\n+/);
+                
+                    lines.forEach(line => {
+                        const cleaned = line.trim();
+                
+                        if (!cleaned) return;
+                
+                        // Отдельные заголовки разделов
+                        if (
+                            cleaned === cleaned.toUpperCase() &&
+                            cleaned.length < 100 &&
+                            /[А-ЯЁ]/.test(cleaned) &&
+                            !/^\d+[\.)]/.test(cleaned)
+                        ) {
+                            const subheading = document.createElement("h4");
+                            subheading.textContent = cleaned;
+                            card.appendChild(subheading);
+                        } else {
+                            const paragraph = document.createElement("p");
+                            paragraph.textContent = cleaned;
+                            card.appendChild(paragraph);
+                        }
+                    });
                 }
 
                 else if (item.type === "table") {
