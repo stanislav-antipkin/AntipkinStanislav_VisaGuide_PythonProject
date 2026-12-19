@@ -260,23 +260,26 @@ function getCachedRequirements() {
 }
 
 function renderCachedDocuments(data, container) {
-    if (data.intro) {
-        const intro = document.createElement("p");
-        intro.textContent = data.intro;
-        intro.style.lineHeight = "1.6";
-        container.appendChild(intro);
-    }
+    container.innerHTML = "";
 
-    if (!Array.isArray(data.documents) || data.documents.length === 0) {
+    const documents = Array.isArray(data?.documents)
+        ? data.documents
+        : [];
+
+    if (documents.length === 0) {
         const message = document.createElement("p");
+        message.className = "empty-message";
         message.textContent =
-            "Список документов пока отсутствует. " +
-            "Откройте официальный источник для уточнения требований.";
+            "Список документов пока не удалось получить автоматически. Откройте официальный источник для уточнения требований.";
 
         container.appendChild(message);
 
-        if (data.source) {
-            addLink(container, "Открыть официальный источник", data.source);
+        if (data?.source) {
+            addLink(
+                container,
+                data.source,
+                "Открыть официальный источник"
+            );
         }
 
         return;
@@ -285,66 +288,78 @@ function renderCachedDocuments(data, container) {
     const list = document.createElement("div");
     list.className = "requirements-list";
 
-    data.documents.forEach((documentData, index) => {
-        const card = document.createElement("section");
+    const seen = new Set();
 
+    documents.forEach((doc, index) => {
+        if (!doc || typeof doc !== "object") return;
+
+        const title = String(
+            doc.title || `Документ ${index + 1}`
+        ).trim();
+
+        const description = String(
+            doc.description || ""
+        ).trim();
+
+        const url = String(
+            doc.url || doc.source || ""
+        ).trim();
+
+        // Не показываем полностью пустые карточки.
+        if (!description && !url) return;
+
+        // Убираем только точные дубли.
+        const key = [
+            title.toLowerCase(),
+            description.toLowerCase(),
+            url
+        ].join("|");
+
+        if (seen.has(key)) return;
+        seen.add(key);
+
+        const card = document.createElement("article");
         card.className = "requirement-card";
-        card.style.margin = "18px 0";
-        card.style.padding = "18px";
-        card.style.border = "1px solid #d8dee8";
-        card.style.borderRadius = "10px";
-        card.style.backgroundColor = "#fff";
 
         const heading = document.createElement("h3");
-        heading.textContent =
-            documentData.title || `Документ ${index + 1}`;
-
-        heading.style.marginTop = "0";
-        heading.style.marginBottom = "10px";
-
+        heading.textContent = title;
         card.appendChild(heading);
 
-        if (documentData.description) {
-            const description = document.createElement("p");
-            description.textContent = documentData.description;
-            description.style.whiteSpace = "pre-wrap";
-            description.style.lineHeight = "1.7";
-            description.style.margin = "0";
-
-            card.appendChild(description);
+        if (description) {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = description;
+            card.appendChild(paragraph);
         }
 
-        // Совместимость со старым форматом кэша.
-        if (Array.isArray(documentData.details)) {
-            documentData.details.forEach(detail => {
-                if (detail.type === "table") {
-                    renderTable(detail.rows, card);
-                } else if (detail.text) {
-                    const paragraph = document.createElement("p");
-                    paragraph.textContent = detail.text;
-                    paragraph.style.whiteSpace = "pre-wrap";
-                    paragraph.style.lineHeight = "1.7";
-
-                    card.appendChild(paragraph);
-                }
-            });
-        }
-
-        if (documentData.url) {
-            addLink(
-                card,
-                "Подробнее — первоисточник",
-                documentData.url
-            );
+        if (url) {
+            const link = document.createElement("a");
+            link.href = url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Открыть документ или источник";
+            card.appendChild(link);
         }
 
         list.appendChild(card);
     });
 
-    container.appendChild(list);
+    if (list.children.length === 0) {
+        const message = document.createElement("p");
+        message.textContent =
+            "Не удалось сформировать карточки документов. Проверьте официальный источник.";
 
-    if (data.source) {
-        addLink(container, "Основной источник", data.source);
+        container.appendChild(message);
+    } else {
+        container.appendChild(list);
+    }
+
+    // Ссылка на общий официальный источник.
+    if (data?.source) {
+        addLink(
+            container,
+            data.source,
+            "Открыть официальный источник"
+        );
     }
 }
 
