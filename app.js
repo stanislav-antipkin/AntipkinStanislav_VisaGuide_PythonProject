@@ -253,8 +253,6 @@ async function renderDocuments(country, purpose) {
 
 
 function renderCachedDocuments(data, container) {
-    container.innerHTML = "";
-
     const documents = Array.isArray(data?.documents)
         ? data.documents
         : [];
@@ -300,38 +298,42 @@ function renderCachedDocuments(data, container) {
             card.appendChild(description);
         }
 
-        const details = Array.isArray(doc.details)
-            ? doc.details
-            : [];
+        if (Array.isArray(doc.details)) {
+            doc.details.forEach(item => {
+                if (!item) return;
 
-        details.forEach(item => {
-            if (!item) return;
+                if (item.type === "heading") {
+                    const subheading =
+                        document.createElement("h4");
 
-            if (item.type === "heading") {
-                const subheading = document.createElement("h4");
-                subheading.textContent = item.text || "";
-                card.appendChild(subheading);
-            }
+                    subheading.textContent = item.text || "";
+                    card.appendChild(subheading);
+                }
 
-            else if (item.type === "text") {
-                const paragraph = document.createElement("p");
-                paragraph.textContent = item.text || "";
-                card.appendChild(paragraph);
-            }
+                else if (item.type === "text") {
+                    const paragraph =
+                        document.createElement("p");
 
-            else if (item.type === "table") {
-                renderTable(item.rows, card);
-            }
-        });
+                    paragraph.textContent = item.text || "";
+                    card.appendChild(paragraph);
+                }
+
+                else if (item.type === "table") {
+                    renderTable(item.rows, card);
+                }
+            });
+        }
 
         const url = doc.url || doc.source || "";
 
         if (url) {
             const link = document.createElement("a");
+
             link.href = url;
             link.target = "_blank";
             link.rel = "noopener noreferrer";
             link.textContent = "Открыть документ или источник";
+
             card.appendChild(link);
         }
 
@@ -418,6 +420,7 @@ function renderSourceLinks(purpose, container) {
     }
 }
 
+
 function renderTable(rows, container) {
     if (!Array.isArray(rows) || rows.length === 0) return;
 
@@ -430,6 +433,8 @@ function renderTable(rows, container) {
     table.style.width = "100%";
 
     rows.forEach((row, index) => {
+        if (!Array.isArray(row)) return;
+
         const tr = document.createElement("tr");
 
         row.forEach(value => {
@@ -437,15 +442,16 @@ function renderTable(rows, container) {
                 index === 0 ? "th" : "td"
             );
 
-            cell.textContent = value;
-
+            cell.textContent = String(value ?? "");
             tr.appendChild(cell);
         });
 
         table.appendChild(tr);
     });
 
-    container.appendChild(table);
+    if (table.rows.length > 0) {
+        container.appendChild(table);
+    }
 }
 
 function addLink(container, title, url) {
