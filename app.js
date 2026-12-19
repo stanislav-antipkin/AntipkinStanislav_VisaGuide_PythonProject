@@ -259,44 +259,75 @@ function getCachedRequirements() {
         ?.[selectedPurpose] || null;
 }
 
-
 function renderCachedDocuments(data, container) {
     if (data.intro) {
         const intro = document.createElement("p");
         intro.textContent = data.intro;
+        intro.style.lineHeight = "1.6";
         container.appendChild(intro);
     }
 
-    if (!Array.isArray(data.documents)) {
+    if (!Array.isArray(data.documents) || data.documents.length === 0) {
         const message = document.createElement("p");
-        message.textContent = "Список документов пока отсутствует.";
+        message.textContent =
+            "Список документов пока отсутствует. " +
+            "Откройте официальный источник для уточнения требований.";
+
         container.appendChild(message);
+
+        if (data.source) {
+            addLink(container, "Открыть официальный источник", data.source);
+        }
+
         return;
     }
+
+    const list = document.createElement("div");
+    list.className = "requirements-list";
 
     data.documents.forEach((documentData, index) => {
         const card = document.createElement("section");
 
-        card.style.margin = "20px 0";
-        card.style.padding = "16px";
-        card.style.border = "1px solid #ccc";
+        card.className = "requirement-card";
+        card.style.margin = "18px 0";
+        card.style.padding = "18px";
+        card.style.border = "1px solid #d8dee8";
         card.style.borderRadius = "10px";
+        card.style.backgroundColor = "#fff";
 
         const heading = document.createElement("h3");
-
         heading.textContent =
             documentData.title || `Документ ${index + 1}`;
+
+        heading.style.marginTop = "0";
+        heading.style.marginBottom = "10px";
 
         card.appendChild(heading);
 
         if (documentData.description) {
             const description = document.createElement("p");
-
             description.textContent = documentData.description;
             description.style.whiteSpace = "pre-wrap";
-            description.style.lineHeight = "1.6";
+            description.style.lineHeight = "1.7";
+            description.style.margin = "0";
 
             card.appendChild(description);
+        }
+
+        // Совместимость со старым форматом кэша.
+        if (Array.isArray(documentData.details)) {
+            documentData.details.forEach(detail => {
+                if (detail.type === "table") {
+                    renderTable(detail.rows, card);
+                } else if (detail.text) {
+                    const paragraph = document.createElement("p");
+                    paragraph.textContent = detail.text;
+                    paragraph.style.whiteSpace = "pre-wrap";
+                    paragraph.style.lineHeight = "1.7";
+
+                    card.appendChild(paragraph);
+                }
+            });
         }
 
         if (documentData.url) {
@@ -307,23 +338,10 @@ function renderCachedDocuments(data, container) {
             );
         }
 
-        if (Array.isArray(documentData.details)) {
-            documentData.details.forEach(detail => {
-                if (detail.type === "table") {
-                    renderTable(detail.rows, card);
-                } else if (detail.text) {
-                    const paragraph = document.createElement("p");
-
-                    paragraph.textContent = detail.text;
-                    paragraph.style.lineHeight = "1.6";
-
-                    card.appendChild(paragraph);
-                }
-            });
-        }
-
-        container.appendChild(card);
+        list.appendChild(card);
     });
+
+    container.appendChild(list);
 
     if (data.source) {
         addLink(container, "Основной источник", data.source);
