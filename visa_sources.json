@@ -1,339 +1,489 @@
 {
-    "schema_version": "1.0",
-    "year": 2026,
-    "countries": {
-        "Spain": {
-            "country_name": "Испания",
-            "application_location": "Moscow",
-            "authority": {
-                "url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/inicio.aspx",
-                "method": "html"
-            },
-            "visa_center": {
-                "url": "https://www.blsspainrussia.ru/moscow/",
-                "method": "html"
-            },
-            "visa_types": {
-                "C": {
-                    "tourism": {
-                        "name": "Туризм",
-                        "bls_url": "https://www.blsspainrussia.ru/moscow/short_term_visa.php",
-                        "consulate_url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx",
-                        "method": "html_pdf",
-                        "active": true
-                    },
-                    "business": {
-                        "name": "Деловая поездка",
-                        "bls_url": "https://www.blsspainrussia.ru/moscow/assets/pdf/Business_Russian.pdf",
-                        "method": "pdf",
-                        "active": true
-                    },
-                    "visiting_family": {
-                        "name": "Посещение родственников и друзей (приглашение)",
-                        "bls_url": "https://www.blsspainrussia.ru/moscow/assets/pdf/Invitation_Russian.pdf",
-                        "method": "pdf",
-                        "active": true
-                    }
-                },
-                "D": {
-                    "study": {
-                        "name": "Учёба",
-                        "bls_url": "https://www.blsspainrussia.ru/moscow/national_study_visa.php",
-                        "consulate_url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/Consular/Visado-de-estudios.aspx",
-                        "method": "html_pdf",
-                        "active": true
-                    },
-                    "family_reunification": {
-                        "name": "Воссоединение семьи",
-                        "bls_url": "https://www.blsspainrussia.ru/moscow/national-family-reunification-visa-under-the-general-regime.php",
-                        "consulate_url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/Consular/Visado-de-reagrupacion-familiar-en-regimen-general.aspx",
-                        "method": "html_pdf",
-                        "active": true
-                    },
-                    "work": {
-                        "name": "Работа",
-                        "bls_url": "https://www.blsspainrussia.ru/moscow/national-work-visa-with-the-right-to-official-employment.php",
-                        "consulate_url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/Consular/Visado-de-trabajo-por-cuenta-ajena.aspx",
-                        "method": "html_pdf",
-                        "active": true
-                    }
-                }
-            },
-            "last_checked": false,
-            "notes": []
+  "schema_version": "1.0",
+  "year": 2026,
+  "countries": {
+    "Spain": {
+      "country_name": "Испания",
+      "application_location": "Moscow",
+      "authority": {
+        "url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/inicio.aspx",
+        "method": "html"
+      },
+      "visa_center": {
+        "url": "https://www.blsspainrussia.ru/moscow/",
+        "method": "html"
+      },
+      "visa_types": {
+        "C": {
+          "tourism": {
+            "name": "Туризм",
+            "bls_url": "https://www.blsspainrussia.ru/moscow/short_term_visa.php",
+            "consulate_url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx",
+            "method": "html_pdf",
+            "active": true
+          },
+          "business": {
+            "name": "Деловая поездка",
+            "bls_url": "https://www.blsspainrussia.ru/moscow/assets/pdf/Business_Russian.pdf",
+            "method": "pdf",
+            "active": true
+          },
+          "visiting_family": {
+            "name": "Посещение родственников и друзей (приглашение)",
+            "bls_url": "https://www.blsspainrussia.ru/moscow/assets/pdf/Invitation_Russian.pdf",
+            "method": "pdf",
+            "active": true
+          }
         },
-        "Italy": {
-            "country_name": "Италия",
-            "application_location": "Moscow",
-            "authority": {
-                "url": "https://vistoperitalia.esteri.it/",
-                "method": "html"
-            },
-            "visa_center": {
-                "url": "https://italyvms.com/",
-                "method": "html"
-            },
-            "visa_types": {
-                "C": {
-                    "tourism": {
-                        "name": "Туризм",
-                        "sources": [
-                            {
-                                "role": "main_checklist",
-                                "title": "Основной список документов",
-                                "url": "https://italyvms.com/documentformsk/turist/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "consent",
-                                "title": "Согласие на обработку персональных данных",
-                                "url": "https://italyvms.com/soglasie-na-obrabotku-personalnyx-dannyx/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "forms",
-                                "title": "Анкета и формуляры",
-                                "url": "https://italyvms.com/formulyary/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "photo",
-                                "title": "Требования к фотографии",
-                                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "passport",
-                                "title": "Заграничный паспорт",
-                                "url": "https://italyvms.com/zagranpasport/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "employment",
-                                "title": "Подтверждение занятости",
-                                "url": "https://italyvms.com/podtverzhdenie-zanyatosti/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "financial_guarantees",
-                                "title": "Финансовая гарантия",
-                                "url": "https://italyvms.com/finansovaya-garantiya-2/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "accommodation",
-                                "title": "Подтверждение проживания",
-                                "url": "https://italyvms.com/dokumenty-na-turisticheskuyu-vizu-2/priglashenie-ili-bron-otelya/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "ticket",
-                                "title": "Билеты туда и обратно",
-                                "url": "https://italyvms.com/dokumenty-na-turisticheskuyu-vizu-2/bilet-ili-bron-bileta-tuda-i-obratno/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "insurance",
-                                "title": "Медицинская страховка",
-                                "url": "https://italyvms.com/medicinskaya-straxovka/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "consular_fee",
-                                "title": "Консульский сбор",
-                                "url": "https://italyvms.com/konsulskij-sbor/",
-                                "method": "html"
-                            }
-                        ]
-                    },
-                    "visiting_family": {
-                        "name": "Посещение родственников",
-                        "sources": [
-                            {
-                                "role": "main_checklist",
-                                "title": "Основной список документов",
-                                "url": "https://italyvms.com/documentformsk/turist/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "accommodation",
-                                "title": "Приглашение от родственников",
-                                "url": "https://italyvms.com/dokumenty-na-turisticheskuyu-vizu-2/priglashenie-ili-bron-otelya/",
-                                "method": "html",
-                                "section": "1"
-                            },
-                            {
-                                "role": "photo",
-                                "title": "Требования к фотографии",
-                                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "passport",
-                                "title": "Заграничный паспорт",
-                                "url": "https://italyvms.com/zagranpasport/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "insurance",
-                                "title": "Медицинская страховка",
-                                "url": "https://italyvms.com/medicinskaya-straxovka/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "financial_guarantees",
-                                "title": "Финансовая гарантия",
-                                "url": "https://italyvms.com/finansovaya-garantiya-2/",
-                                "method": "html"
-                            }
-                        ]
-                    },
-                    "business": {
-                        "name": "Деловая поездка",
-                        "sources": [
-                            {
-                                "role": "main_checklist",
-                                "title": "Основной список документов",
-                                "url": "https://italyvms.com/documentformsk/dokumenty-na-delovuyu-vizu-2/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "invitation",
-                                "title": "Деловое приглашение",
-                                "url": "https://italyvms.com/priglashenie/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "employment",
-                                "title": "Подтверждение занятости",
-                                "url": "https://italyvms.com/podtverzhdenie-zanyatosti/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "financial_guarantees",
-                                "title": "Финансовая гарантия",
-                                "url": "https://italyvms.com/finansovaya-garantiya-2/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "insurance",
-                                "title": "Медицинская страховка",
-                                "url": "https://italyvms.com/medicinskaya-straxovka/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "photo",
-                                "title": "Требования к фотографии",
-                                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "passport",
-                                "title": "Заграничный паспорт",
-                                "url": "https://italyvms.com/zagranpasport/",
-                                "method": "html"
-                            }
-                        ]
-                    }
-                },
-                "D": {
-                    "study": {
-                        "name": "Учёба",
-                        "sources": [
-                            {
-                                "role": "main_checklist",
-                                "title": "Основной список документов",
-                                "url": "https://italyvms.com/documentformsk/viza-dlya-obucheniya-po-programmam-dottorato-i-master-universitario/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "financial_guarantees",
-                                "title": "Финансовое обеспечение",
-                                "url": "https://italyvms.com/finansovaya-garantiya-2/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "insurance",
-                                "title": "Медицинская страховка",
-                                "url": "https://italyvms.com/medicinskaya-straxovka/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "passport",
-                                "title": "Заграничный паспорт",
-                                "url": "https://italyvms.com/zagranpasport/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "photo",
-                                "title": "Требования к фотографии",
-                                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
-                                "method": "html"
-                            }
-                        ]
-                    },
-                    "work": {
-                        "name": "Работа",
-                        "sources": [
-                            {
-                                "role": "main_checklist",
-                                "title": "Основной список документов",
-                                "url": "https://italyvms.com/documentformsk/rabota-po-najmu/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "employment",
-                                "title": "Подтверждение занятости",
-                                "url": "https://italyvms.com/podtverzhdenie-zanyatosti/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "passport",
-                                "title": "Заграничный паспорт",
-                                "url": "https://italyvms.com/zagranpasport/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "photo",
-                                "title": "Требования к фотографии",
-                                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
-                                "method": "html"
-                            }
-                        ]
-                    },
-                    "family_reunification": {
-                        "name": "Воссоединение семьи",
-                        "sources": [
-                            {
-                                "role": "main_checklist",
-                                "title": "Основной список документов",
-                                "url": "https://italyvms.com/documentformsk/vossoedinenie-semi/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "passport",
-                                "title": "Заграничный паспорт",
-                                "url": "https://italyvms.com/zagranpasport/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "photo",
-                                "title": "Требования к фотографии",
-                                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
-                                "method": "html"
-                            },
-                            {
-                                "role": "financial_guarantees",
-                                "title": "Финансовое обеспечение",
-                                "url": "https://italyvms.com/finansovaya-garantiya-2/",
-                                "method": "html"
-                            }
-                        ]
-                    }
-                }
-            },
-            "last_checked": false,
-            "notes": []
+        "D": {
+          "study": {
+            "name": "Учёба",
+            "bls_url": "https://www.blsspainrussia.ru/moscow/national_study_visa.php",
+            "consulate_url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/Consular/Visado-de-estudios.aspx",
+            "method": "html_pdf",
+            "active": true
+          },
+          "family_reunification": {
+            "name": "Воссоединение семьи",
+            "bls_url": "https://www.blsspainrussia.ru/moscow/national-family-reunification-visa-under-the-general-regime.php",
+            "consulate_url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/Consular/Visado-de-reagrupacion-familiar-en-regimen-general.aspx",
+            "method": "html_pdf",
+            "active": true
+          },
+          "work": {
+            "name": "Работа",
+            "bls_url": "https://www.blsspainrussia.ru/moscow/national-work-visa-with-the-right-to-official-employment.php",
+            "consulate_url": "https://www.exteriores.gob.es/Consulados/moscu/ru/ServiciosConsulares/Paginas/Consular/Visado-de-trabajo-por-cuenta-ajena.aspx",
+            "method": "html_pdf",
+            "active": true
+          }
         }
+      },
+      "last_checked": false,
+      "notes": []
+    },
+    "Italy": {
+      "country_name": "Италия",
+      "application_location": "Moscow",
+      "authority": {
+        "url": "https://vistoperitalia.esteri.it/",
+        "method": "html"
+      },
+      "visa_center": {
+        "url": "https://italyvms.com/",
+        "method": "html"
+      },
+      "visa_types": {
+        "C": {
+          "tourism": {
+            "name": "Туризм",
+            "sources": [
+              {
+                "role": "main_checklist",
+                "title": "Основной список документов",
+                "url": "https://italyvms.com/documentformsk/turist/",
+                "method": "html"
+              },
+              {
+                "role": "consent",
+                "title": "Согласие на обработку персональных данных",
+                "url": "https://italyvms.com/soglasie-na-obrabotku-personalnyx-dannyx/",
+                "method": "html"
+              },
+              {
+                "role": "forms",
+                "title": "Анкета и формуляры",
+                "url": "https://italyvms.com/formulyary/",
+                "method": "html"
+              },
+              {
+                "role": "photo",
+                "title": "Требования к фотографии",
+                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
+                "method": "html"
+              },
+              {
+                "role": "passport",
+                "title": "Заграничный паспорт",
+                "url": "https://italyvms.com/zagranpasport/",
+                "method": "html"
+              },
+              {
+                "role": "employment",
+                "title": "Подтверждение занятости",
+                "url": "https://italyvms.com/podtverzhdenie-zanyatosti/",
+                "method": "html"
+              },
+              {
+                "role": "financial_guarantees",
+                "title": "Финансовая гарантия",
+                "url": "https://italyvms.com/finansovaya-garantiya-2/",
+                "method": "html"
+              },
+              {
+                "role": "accommodation",
+                "title": "Подтверждение проживания",
+                "url": "https://italyvms.com/dokumenty-na-turisticheskuyu-vizu-2/priglashenie-ili-bron-otelya/",
+                "method": "html"
+              },
+              {
+                "role": "ticket",
+                "title": "Билеты туда и обратно",
+                "url": "https://italyvms.com/dokumenty-na-turisticheskuyu-vizu-2/bilet-ili-bron-bileta-tuda-i-obratno/",
+                "method": "html"
+              },
+              {
+                "role": "insurance",
+                "title": "Медицинская страховка",
+                "url": "https://italyvms.com/medicinskaya-straxovka/",
+                "method": "html"
+              },
+              {
+                "role": "consular_fee",
+                "title": "Консульский сбор",
+                "url": "https://italyvms.com/konsulskij-sbor/",
+                "method": "html"
+              }
+            ]
+          },
+          "visiting_family": {
+            "name": "Посещение родственников",
+            "sources": [
+              {
+                "role": "main_checklist",
+                "title": "Основной список документов",
+                "url": "https://italyvms.com/documentformsk/turist/",
+                "method": "html"
+              },
+              {
+                "role": "accommodation",
+                "title": "Приглашение от родственников",
+                "url": "https://italyvms.com/dokumenty-na-turisticheskuyu-vizu-2/priglashenie-ili-bron-otelya/",
+                "method": "html",
+                "section": "1"
+              },
+              {
+                "role": "photo",
+                "title": "Требования к фотографии",
+                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
+                "method": "html"
+              },
+              {
+                "role": "passport",
+                "title": "Заграничный паспорт",
+                "url": "https://italyvms.com/zagranpasport/",
+                "method": "html"
+              },
+              {
+                "role": "insurance",
+                "title": "Медицинская страховка",
+                "url": "https://italyvms.com/medicinskaya-straxovka/",
+                "method": "html"
+              },
+              {
+                "role": "financial_guarantees",
+                "title": "Финансовая гарантия",
+                "url": "https://italyvms.com/finansovaya-garantiya-2/",
+                "method": "html"
+              }
+            ]
+          },
+          "business": {
+            "name": "Деловая поездка",
+            "sources": [
+              {
+                "role": "main_checklist",
+                "title": "Основной список документов",
+                "url": "https://italyvms.com/documentformsk/dokumenty-na-delovuyu-vizu-2/",
+                "method": "html"
+              },
+              {
+                "role": "invitation",
+                "title": "Деловое приглашение",
+                "url": "https://italyvms.com/priglashenie/",
+                "method": "html"
+              },
+              {
+                "role": "employment",
+                "title": "Подтверждение занятости",
+                "url": "https://italyvms.com/podtverzhdenie-zanyatosti/",
+                "method": "html"
+              },
+              {
+                "role": "financial_guarantees",
+                "title": "Финансовая гарантия",
+                "url": "https://italyvms.com/finansovaya-garantiya-2/",
+                "method": "html"
+              },
+              {
+                "role": "insurance",
+                "title": "Медицинская страховка",
+                "url": "https://italyvms.com/medicinskaya-straxovka/",
+                "method": "html"
+              },
+              {
+                "role": "photo",
+                "title": "Требования к фотографии",
+                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
+                "method": "html"
+              },
+              {
+                "role": "passport",
+                "title": "Заграничный паспорт",
+                "url": "https://italyvms.com/zagranpasport/",
+                "method": "html"
+              }
+            ]
+          }
+        },
+        "D": {
+          "study": {
+            "name": "Учёба",
+            "sources": [
+              {
+                "role": "main_checklist",
+                "title": "Основной список документов",
+                "url": "https://italyvms.com/documentformsk/viza-dlya-obucheniya-po-programmam-dottorato-i-master-universitario/",
+                "method": "html"
+              },
+              {
+                "role": "financial_guarantees",
+                "title": "Финансовое обеспечение",
+                "url": "https://italyvms.com/finansovaya-garantiya-2/",
+                "method": "html"
+              },
+              {
+                "role": "insurance",
+                "title": "Медицинская страховка",
+                "url": "https://italyvms.com/medicinskaya-straxovka/",
+                "method": "html"
+              },
+              {
+                "role": "passport",
+                "title": "Заграничный паспорт",
+                "url": "https://italyvms.com/zagranpasport/",
+                "method": "html"
+              },
+              {
+                "role": "photo",
+                "title": "Требования к фотографии",
+                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
+                "method": "html"
+              }
+            ]
+          },
+          "work": {
+            "name": "Работа",
+            "sources": [
+              {
+                "role": "main_checklist",
+                "title": "Основной список документов",
+                "url": "https://italyvms.com/documentformsk/rabota-po-najmu/",
+                "method": "html"
+              },
+              {
+                "role": "employment",
+                "title": "Подтверждение занятости",
+                "url": "https://italyvms.com/podtverzhdenie-zanyatosti/",
+                "method": "html"
+              },
+              {
+                "role": "passport",
+                "title": "Заграничный паспорт",
+                "url": "https://italyvms.com/zagranpasport/",
+                "method": "html"
+              },
+              {
+                "role": "photo",
+                "title": "Требования к фотографии",
+                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
+                "method": "html"
+              }
+            ]
+          },
+          "family_reunification": {
+            "name": "Воссоединение семьи",
+            "sources": [
+              {
+                "role": "main_checklist",
+                "title": "Основной список документов",
+                "url": "https://italyvms.com/documentformsk/vossoedinenie-semi/",
+                "method": "html"
+              },
+              {
+                "role": "passport",
+                "title": "Заграничный паспорт",
+                "url": "https://italyvms.com/zagranpasport/",
+                "method": "html"
+              },
+              {
+                "role": "photo",
+                "title": "Требования к фотографии",
+                "url": "https://italyvms.com/trebovaniya-k-fotografii/",
+                "method": "html"
+              },
+              {
+                "role": "financial_guarantees",
+                "title": "Финансовое обеспечение",
+                "url": "https://italyvms.com/finansovaya-garantiya-2/",
+                "method": "html"
+              }
+            ]
+          }
+        }
+      },
+      "last_checked": false,
+      "notes": []
+    },
+    "Germany": {
+      "country_name": "Германия",
+      "application_location": "Россия",
+      "authority": {
+        "url": "https://www.visametric.com/Russia/Germany/ru/p/neobkhodimye-dokumenty",
+        "method": "html_pdf"
+      },
+      "visa_center": {
+        "url": "https://www.visametric.com/Russia/Germany/ru/p/neobkhodimye-dokumenty",
+        "method": "html_pdf"
+      },
+      "visa_types": {
+        "C": {
+          "tourism": {
+            "name": "Туризм",
+            "method": "html_pdf",
+            "sources": [
+              {
+                "url": "https://www.visametric.com/Russia/Germany/ru/p/neobkhodimye-dokumenty",
+                "title": "Туризм — список документов VisaMetric",
+                "method": "html_pdf"
+              }
+            ],
+            "active": true
+          },
+          "business": {
+            "name": "Деловая поездка",
+            "method": "html_pdf",
+            "sources": [
+              {
+                "url": "https://www.visametric.com/Russia/Germany/ru/p/neobkhodimye-dokumenty",
+                "title": "Деловая поездка — список документов VisaMetric",
+                "method": "html_pdf"
+              }
+            ],
+            "active": true
+          },
+          "visiting_family": {
+            "name": "Посещение семьи и друзей",
+            "method": "html_pdf",
+            "sources": [
+              {
+                "url": "https://www.visametric.com/Russia/Germany/ru/p/neobkhodimye-dokumenty",
+                "title": "Частные визиты — список документов VisaMetric",
+                "method": "html_pdf"
+              }
+            ],
+            "active": true
+          }
+        },
+        "D": {
+          "study": {
+            "name": "Учёба",
+            "method": "html_pdf",
+            "sources": [
+              {
+                "url": "https://www.visametric.com/Russia/Germany/ru/p/neobkhodimye-dokumenty",
+                "title": "Образование — список документов VisaMetric",
+                "method": "html_pdf"
+              }
+            ],
+            "active": true
+          },
+          "work": {
+            "name": "Работа",
+            "method": "html_pdf",
+            "sources": [
+              {
+                "url": "https://www.visametric.com/Russia/Germany/ru/p/neobkhodimye-dokumenty",
+                "title": "Трудовая деятельность — список документов VisaMetric",
+                "method": "html_pdf"
+              }
+            ],
+            "active": true
+          },
+          "family_reunification": {
+            "name": "Воссоединение семьи",
+            "method": "html_pdf",
+            "sources": [
+              {
+                "url": "https://www.visametric.com/Russia/Germany/ru/p/neobkhodimye-dokumenty",
+                "title": "Воссоединение семьи — список документов VisaMetric",
+                "method": "html_pdf"
+              }
+            ],
+            "active": true
+          }
+        }
+      },
+      "last_checked": false,
+      "notes": [
+        "Ссылки на PDF ведут на официальный сайт VisaMetric.",
+        "Необходимо проверять актуальность требований перед подачей."
+      ]
+    },
+    "France": {
+      "country_name": "Франция",
+      "application_location": "Россия",
+      "authority": {
+        "url": "https://france-visas.gouv.fr/ru/demande-de-visa",
+        "method": "link"
+      },
+      "visa_center": null,
+      "visa_types": {
+        "C": {
+          "tourism": {
+            "method": "link",
+            "consulate_url": "https://france-visas.gouv.fr/ru/demande-de-visa",
+            "name": "Туризм",
+            "active": true
+          },
+          "business": {
+            "method": "link",
+            "consulate_url": "https://france-visas.gouv.fr/ru/demande-de-visa",
+            "name": "Деловая поездка",
+            "active": true
+          },
+          "visiting_family": {
+            "method": "link",
+            "consulate_url": "https://france-visas.gouv.fr/ru/demande-de-visa",
+            "name": "Посещение семьи и друзей",
+            "active": true
+          }
+        },
+        "D": {
+          "study": {
+            "method": "link",
+            "consulate_url": "https://france-visas.gouv.fr/ru/demande-de-visa",
+            "name": "Учёба",
+            "active": true
+          },
+          "work": {
+            "method": "link",
+            "consulate_url": "https://france-visas.gouv.fr/ru/demande-de-visa",
+            "name": "Работа",
+            "active": true
+          },
+          "family_reunification": {
+            "method": "link",
+            "consulate_url": "https://france-visas.gouv.fr/ru/demande-de-visa",
+            "name": "Воссоединение семьи",
+            "active": true
+          }
+        }
+      },
+      "last_checked": false,
+      "notes": [
+        "Индивидуальный список документов формируется на France-Visas после заполнения анкеты."
+      ]
     }
+  }
 }
