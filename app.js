@@ -22,7 +22,6 @@ const purposeNames = {
     family_reunification: "Воссоединение семьи"
 };
 
-
 async function loadApplication() {
     const container = document.getElementById("visa-content");
 
@@ -69,6 +68,15 @@ async function loadApplication() {
 
 function getCountries() {
     return visaConfig?.countries || {};
+}
+
+// ДОБАВЛЕНА ФУНКЦИЯ ПОЛУЧЕНИЯ ДАННЫХ ИЗ КЭША
+function getCachedRequirements() {
+    return requirementsCache
+        ?.countries
+        ?.[selectedCountry]
+        ?.[selectedVisaType]
+        ?.[selectedPurpose] || null;
 }
 
 function createButton(text, value, onClick) {
