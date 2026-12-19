@@ -3,39 +3,423 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VisaGuide</title>
+    <meta name="description" content="VisaGuide — подбор визовых документов и исследование визовой инфраструктуры стран Шенгенской зоны.">
+    <title>VisaGuide — визовый навигатор</title>
+
+    <style>
+        :root {
+            --navy: #142b4a;
+            --blue: #285b91;
+            --light-blue: #edf4fb;
+            --background: #f5f7fa;
+            --text: #263445;
+            --muted: #68788b;
+            --white: #ffffff;
+            --border: #dce4ed;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: var(--background);
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 54px 20px 42px;
+            text-align: center;
+            color: var(--white);
+            background: linear-gradient(135deg, #142b4a, #285b91);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(36px, 6vw, 54px);
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 8px 0 0;
+        }
+
+        header .subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        header .university {
+            margin-top: 20px;
+            font-size: 13px;
+            opacity: 0.75;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 13px 20px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(20, 43, 74, 0.05);
+        }
+
+        nav a {
+            padding: 8px 15px;
+            color: var(--navy);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+        }
+
+        nav a:hover {
+            background: var(--light-blue);
+        }
+
+        main {
+            width: min(1100px, calc(100% - 36px));
+            margin: 38px auto;
+        }
+
+        .page-section {
+            margin-bottom: 38px;
+            padding: 30px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(20, 43, 74, 0.04);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: var(--navy);
+            font-size: 27px;
+        }
+
+        h3 {
+            color: var(--navy);
+        }
+
+        .section-intro {
+            max-width: 780px;
+            color: var(--muted);
+        }
+
+        /* Подбор визовых документов */
+
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0 24px;
+        }
+
+        #visa-content {
+            margin-top: 20px;
+        }
+
+        /* Сетевой анализ */
+
+        .research-description {
+            margin-bottom: 24px;
+            color: var(--muted);
+        }
+
+        .statistics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            margin: 24px 0;
+        }
+
+        .stat-card {
+            padding: 18px;
+            background: var(--light-blue);
+            border: 1px solid #dce8f5;
+            border-radius: 9px;
+        }
+
+        .stat-number {
+            display: block;
+            color: var(--blue);
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            display: block;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .network-frame {
+            width: 100%;
+            height: 780px;
+            margin-top: 18px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+        }
+
+        .methodology {
+            margin-top: 24px;
+            padding: 20px;
+            background: #f7f9fc;
+            border-left: 4px solid var(--blue);
+            border-radius: 5px;
+        }
+
+        .methodology h3 {
+            margin-top: 0;
+        }
+
+        .methodology p,
+        .methodology li {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .network-link {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 16px;
+            color: white;
+            background: var(--blue);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .network-link:hover {
+            background: var(--navy);
+        }
+
+        footer {
+            padding: 25px 20px;
+            text-align: center;
+            color: var(--muted);
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 38px 16px;
+            }
+
+            main {
+                width: calc(100% - 22px);
+                margin: 20px auto;
+            }
+
+            .page-section {
+                padding: 20px 16px;
+            }
+
+            .network-frame {
+                height: 600px;
+            }
+
+            nav {
+                gap: 4px;
+            }
+
+            nav a {
+                padding: 7px 9px;
+                font-size: 12px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <header>
         <h1>VisaGuide</h1>
-        <p>Твой навигатор по визовым требованиям</p>
-        <p>HSE University, 2026</p>
+        <p class="subtitle">Твой навигатор по визовым требованиям</p>
+        <p class="university">HSE University · 2026</p>
     </header>
 
+    <nav aria-label="Основная навигация">
+        <a href="#country-section">Подбор документов</a>
+        <a href="#research-section">Сетевой анализ</a>
+    </nav>
+
     <main>
-        <h2>Подбор визовых документов</h2>
 
-        <section id="country-section">
-            <h3>1. Выберите страну</h3>
-            <div id="country-buttons" class="button-container"></div>
+        <!-- МЕТОД 1. ПОДБОР ВИЗОВЫХ ДОКУМЕНТОВ -->
+
+        <section class="page-section" id="documents-section">
+
+            <h2>Подбор визовых документов</h2>
+
+            <p class="section-intro">
+                Выберите страну, тип визы и цель поездки,
+                чтобы получить информацию о необходимых документах
+                и визовых требованиях.
+            </p>
+
+            <section id="country-section">
+                <h3>1. Выберите страну</h3>
+                <div id="country-buttons" class="button-container"></div>
+            </section>
+
+            <section id="visa-section" hidden>
+                <h3>2. Выберите тип визы</h3>
+                <div id="visa-buttons" class="button-container"></div>
+            </section>
+
+            <section id="purpose-section" hidden>
+                <h3>3. Выберите цель поездки</h3>
+                <div id="purpose-buttons" class="button-container"></div>
+            </section>
+
+            <section id="visa-content" aria-live="polite"></section>
+
         </section>
 
-        <section id="visa-section" hidden>
-            <h3>2. Выберите тип визы</h3>
-            <div id="visa-buttons" class="button-container"></div>
+
+        <!-- МЕТОД 2. СЕТЕВОЙ АНАЛИЗ -->
+
+        <section class="page-section" id="research-section">
+
+            <h2>Исследование визовой инфраструктуры</h2>
+
+            <p class="research-description">
+                Сетевой анализ инфраструктуры оформления шенгенских виз
+                в России на основе консульской статистики за 2025 год.
+                Модель объединяет страны назначения, консульские узлы,
+                визовых операторов и связанные с ними веб-ресурсы.
+            </p>
+
+            <div class="statistics">
+
+                <div class="stat-card">
+                    <span class="stat-number">26</span>
+                    <span class="stat-label">Стран в статистической выборке</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-number">39</span>
+                    <span class="stat-label">Связок «страна — город консульства»</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-number">7</span>
+                    <span class="stat-label">Городов размещения консульств</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Визовых оператора в модели</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-number">97</span>
+                    <span class="stat-label">Узлов в сетевой модели</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-number">114</span>
+                    <span class="stat-label">Связей в сетевой модели</span>
+                </div>
+
+            </div>
+
+            <h3>Интерактивная карта связей</h3>
+
+            <p class="section-intro">
+                Нажмите на узлы графа, чтобы изучить связи между
+                странами, операторами, консульскими городами
+                и веб-ресурсами. Наведение на узел показывает
+                дополнительную информацию.
+            </p>
+
+            <iframe
+                class="network-frame"
+                src="visa_network.html"
+                title="Интерактивная сеть визовой инфраструктуры"
+                loading="lazy">
+            </iframe>
+
+            <a
+                class="network-link"
+                href="visa_network.html"
+                target="_blank"
+                rel="noopener noreferrer">
+                Открыть сетевой граф отдельно
+            </a>
+
+            <div class="methodology">
+
+                <h3>Методология и ограничения</h3>
+
+                <ul>
+                    <li>
+                        Статистическая выборка включает 26 стран
+                        Шенгенской зоны, представленных в исходных
+                        консульских данных за 2025 год.
+                    </li>
+
+                    <li>
+                        39 консульских узлов — это сочетания страны
+                        назначения и города, указанные в статистике,
+                        а не количество отдельных учреждений.
+                    </li>
+
+                    <li>
+                        В выборке представлены семь городов:
+                        Москва, Санкт-Петербург, Новороссийск,
+                        Казань, Екатеринбург, Калининград и Советск.
+                    </li>
+
+                    <li>
+                        Дания добавлена в модель как дополнительный
+                        узел, но не входит в статистическую выборку
+                        из 26 стран.
+                    </li>
+
+                    <li>
+                        Статусы операторов основаны на собранных
+                        сведениях и требуют проверки по официальным
+                        страницам. Для части записей VFS Global
+                        подтверждение работы в России остаётся
+                        предварительным.
+                    </li>
+
+                    <li>
+                        Показатели центральности характеризуют
+                        структуру построенной модели и сами по себе
+                        не измеряют качество работы операторов
+                        или доступность визовых услуг.
+                    </li>
+                </ul>
+
+            </div>
+
         </section>
 
-        <section id="purpose-section" hidden>
-            <h3>3. Выберите цель поездки</h3>
-            <div id="purpose-buttons" class="button-container"></div>
-        </section>
-
-        <section id="visa-content" aria-live="polite"></section>
     </main>
 
     <footer>
-        <p>VisaGuide, 2026</p>
+        <p>VisaGuide · HSE University · 2026</p>
+        <p>Учебный проект по цифровым гуманитарным исследованиям</p>
     </footer>
 
     <script src="app.js"></script>
