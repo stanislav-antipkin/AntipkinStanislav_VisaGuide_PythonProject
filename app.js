@@ -251,13 +251,6 @@ async function renderDocuments(country, purpose) {
     container.appendChild(notice);
 }
 
-function getCachedRequirements() {
-    return requirementsCache
-        ?.countries
-        ?.[selectedCountry]
-        ?.[selectedVisaType]
-        ?.[selectedPurpose] || null;
-}
 
 function renderCachedDocuments(data, container) {
     container.innerHTML = "";
@@ -277,8 +270,8 @@ function renderCachedDocuments(data, container) {
         if (data?.source) {
             addLink(
                 container,
-                data.source,
-                "Открыть официальный источник"
+                "Открыть официальный источник",
+                data.source
             );
         }
 
@@ -288,48 +281,50 @@ function renderCachedDocuments(data, container) {
     const list = document.createElement("div");
     list.className = "requirements-list";
 
-    const seen = new Set();
-
     documents.forEach((doc, index) => {
         if (!doc || typeof doc !== "object") return;
-
-        const title = String(
-            doc.title || `Документ ${index + 1}`
-        ).trim();
-
-        const description = String(
-            doc.description || ""
-        ).trim();
-
-        const url = String(
-            doc.url || doc.source || ""
-        ).trim();
-
-        // Не показываем полностью пустые карточки.
-        if (!description && !url) return;
-
-        // Убираем только точные дубли.
-        const key = [
-            title.toLowerCase(),
-            description.toLowerCase(),
-            url
-        ].join("|");
-
-        if (seen.has(key)) return;
-        seen.add(key);
 
         const card = document.createElement("article");
         card.className = "requirement-card";
 
         const heading = document.createElement("h3");
-        heading.textContent = title;
+        heading.textContent =
+            doc.title || `Документ ${index + 1}`;
+
         card.appendChild(heading);
 
-        if (description) {
-            const paragraph = document.createElement("p");
-            paragraph.textContent = description;
-            card.appendChild(paragraph);
+        if (doc.description) {
+            const description = document.createElement("p");
+            description.className = "document-description";
+            description.textContent = doc.description;
+            card.appendChild(description);
         }
+
+        const details = Array.isArray(doc.details)
+            ? doc.details
+            : [];
+
+        details.forEach(item => {
+            if (!item) return;
+
+            if (item.type === "heading") {
+                const subheading = document.createElement("h4");
+                subheading.textContent = item.text || "";
+                card.appendChild(subheading);
+            }
+
+            else if (item.type === "text") {
+                const paragraph = document.createElement("p");
+                paragraph.textContent = item.text || "";
+                card.appendChild(paragraph);
+            }
+
+            else if (item.type === "table") {
+                renderTable(item.rows, card);
+            }
+        });
+
+        const url = doc.url || doc.source || "";
 
         if (url) {
             const link = document.createElement("a");
@@ -343,22 +338,13 @@ function renderCachedDocuments(data, container) {
         list.appendChild(card);
     });
 
-    if (list.children.length === 0) {
-        const message = document.createElement("p");
-        message.textContent =
-            "Не удалось сформировать карточки документов. Проверьте официальный источник.";
+    container.appendChild(list);
 
-        container.appendChild(message);
-    } else {
-        container.appendChild(list);
-    }
-
-    // Ссылка на общий официальный источник.
     if (data?.source) {
         addLink(
             container,
-            data.source,
-            "Открыть официальный источник"
+            "Открыть официальный источник",
+            data.source
         );
     }
 }
